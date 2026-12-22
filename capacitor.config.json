@@ -1,0 +1,6 @@
+{
+  "appId": "com.example.readingtime",
+  "appName": "เวลาอ่านหนังสือ",
+  "webDir": "www",
+  "bundledWebRuntime": false
+}
