@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>เวลาอ่านหนังสือ</title>
+  <style>
+    * { box-sizing: border-box; font-family: sans-serif; }
+    body {
+      margin: 0;
+      padding: 24px 16px;
+      background-color: #f5f7fa;
+      color: #1e293b;
+      display: flex;
+      justify-content: center;
+    }
+    .container {
+      width: 100%;
+      max-width: 420px;
+      background: #ffffff;
+      padding: 24px;
+      border-radius: 16px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    }
+    h1 {
+      text-align: center;
+      color: #1e3a8a;
+      margin-top: 0;
+      margin-bottom: 24px;
+      font-size: 26px;
+    }
+    label {
+      display: block;
+      font-weight: bold;
+      margin-bottom: 6px;
+      font-size: 15px;
+      color: #334155;
+    }
+    .input-group {
+      display: flex;
+      align-items: center;
+      margin-bottom: 18px;
+      gap: 10px;
+    }
+    input {
+      flex: 1;
+      height: 46px;
+      padding: 0 12px;
+      font-size: 16px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      outline: none;
+    }
+    input:focus { border-color: #2563eb; }
+    .unit {
+      font-size: 16px;
+      font-weight: bold;
+      color: #475569;
+      min-width: 36px;
+    }
+    .btn-group {
+      display: flex;
+      gap: 12px;
+      margin-top: 8px;
+      margin-bottom: 16px;
+    }
+    button {
+      flex: 1;
+      height: 48px;
+      border: none;
+      border-radius: 10px;
+      font-size: 16px;
+      font-weight: bold;
+      color: #ffffff;
+      cursor: pointer;
+    }
+    .btn-calc { background-color: #2563eb; }
+    .btn-calc:active { background-color: #1d4ed8; }
+    .btn-clear { background-color: #64748b; }
+    .btn-clear:active { background-color: #475569; }
+    .error {
+      color: #dc2626;
+      text-align: center;
+      font-size: 14px;
+      min-height: 22px;
+      margin-bottom: 12px;
+      font-weight: bold;
+    }
+    .result-box {
+      background-color: #e0f2fe;
+      color: #0f766e;
+      text-align: center;
+      padding: 20px;
+      border-radius: 12px;
+      font-size: 22px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>เวลาอ่านหนังสือ</h1>
+
+    <label for="minutesPerDay">นาทีต่อวัน (1 - 1,000)</label>
+    <div class="input-group">
+      <input type="number" id="minutesPerDay" placeholder="เช่น 25" inputmode="numeric" />
+      <span class="unit">นาที</span>
+    </div>
+
+    <label for="days">จำนวนวัน (1 - 1,000)</label>
+    <div class="input-group">
+      <input type="number" id="days" placeholder="เช่น 6" inputmode="numeric" />
+      <span class="unit">วัน</span>
+    </div>
+
+    <div class="btn-group">
+      <button class="btn-calc" onclick="calculate()">คำนวณ</button>
+      <button class="btn-clear" onclick="clearForm()">ล้าง</button>
+    </div>
+
+    <div id="errorMsg" class="error"></div>
+    <div id="resultBox" class="result-box">เวลารวม: - นาที</div>
+  </div>
+
+  <script>
+    function calculate() {
+      const minStr = document.getElementById('minutesPerDay').value.trim();
+      const dayStr = document.getElementById('days').value.trim();
+      const errorMsg = document.getElementById('errorMsg');
+      const resultBox = document.getElementById('resultBox');
+
+      // ตรวจค่าว่าง
+      if (minStr === '' || dayStr === '') {
+        resultBox.textContent = 'เวลารวม: - นาที';
+        errorMsg.textContent = 'กรุณากรอกข้อมูลให้ครบทั้งสองช่อง';
+        return;
+      }
+
+      // ตรวจว่าเป็นจำนวนเต็มเท่านั้น
+      const intPattern = /^\d+$/;
+      if (!intPattern.test(minStr) || !intPattern.test(dayStr)) {
+        resultBox.textContent = 'เวลารวม: - นาที';
+        errorMsg.textContent = 'กรุณากรอกจำนวนเต็มระหว่าง 1 ถึง 1,000 เท่านั้น';
+        return;
+      }
+
+      const minutes = parseInt(minStr, 10);
+      const days = parseInt(dayStr, 10);
+
+      // ตรวจช่วง 1 - 1,000
+      if (minutes < 1 || minutes > 1000 || days < 1 || days > 1000) {
+        resultBox.textContent = 'เวลารวม: - นาที';
+        errorMsg.textContent = 'กรุณากรอกจำนวนเต็มระหว่าง 1 ถึง 1,000 เท่านั้น';
+        return;
+      }
+
+      // คำนวณและแสดงผล
+      const total = minutes * days;
+      errorMsg.textContent = '';
+      resultBox.textContent = `เวลารวม: ${total} นาที`;
+    }
+
+    function clearForm() {
+      document.getElementById('minutesPerDay').value = '';
+      document.getElementById('days').value = '';
+      document.getElementById('errorMsg').textContent = '';
+      document.getElementById('resultBox').textContent = 'เวลารวม: - นาที';
+      document.getElementById('minutesPerDay').focus();
+    }
+  </script>
+</body>
+</html>
